@@ -8,7 +8,9 @@ works when the server it watches is down.
 - **Alerts:** when a site is down the run fails, and GitHub emails the repository owner. The run also opens one
   issue labelled `outage`. While it stays open, a new comment is added only when the set of failing sites
   changes. The issue closes itself on the first all-OK run.
-- **Run it by hand:** Actions → uptime → Run workflow, or `gh workflow run uptime.yml`.
+- **Run it by hand:** Actions → uptime → Run workflow, or `gh workflow run uptime.yml`. To test the alert path, tick
+  `test_alert` (`gh workflow run uptime.yml -f test_alert=true`): it adds a check that always fails. The next normal
+  run closes the test issue.
 - **Add a site:** add a line `<name> <url> [expected-status]` to `urls.txt`.
 
 Limits: GitHub can start scheduled runs a few minutes late, and it only sends email (no SMS). For SMS or phone

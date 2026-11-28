@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/10 * * * *'   # GitHub may start scheduled runs a few minutes late
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Add a URL that always fails, to test the alert and issue path"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # only for the monthly keep-alive commit (GitHub pauses schedules after 60 idle days)
@@ -18,11 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check sites
         id: check
-        run: bash check.sh
+        env:
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: |
+          [ "$TEST_ALERT" = "true" ] && echo "alert-test https://usetemplates.store/ 299" >> urls.txt
+          bash check.sh
 
       - name: Summary
         if: always()
