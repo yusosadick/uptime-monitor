@@ -1,0 +1,9 @@
+# One public URL per line: <name> <url> [expected-status, default 200]
+# Checked every 10 minutes from GitHub Actions (outside the server) with a browser user agent.
+store            https://usetemplates.store/
+api              https://api.usetemplates.store/health
+api-catalog      https://api.usetemplates.store/v1/catalog
+akventures       https://akventures.co.tz/
+craveindar       https://craveindar.usetemplates.store/
+simulika         https://simulika.usetemplates.store/
+simulika-api     https://simulika.usetemplates.store/api/health
